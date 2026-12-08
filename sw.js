@@ -1,6 +1,6 @@
 // Service worker: guarda la interfaz para que abra rápido y sin red.
 // La API nunca se guarda: el estado del aire siempre viene en vivo.
-const VERSION = "brisa-v6";
+const VERSION = "brisa-v7";
 const ARCHIVOS = [
   "./", "index.html", "app.css", "app.js", "manifest.webmanifest",
   "icono.svg", "icono-192.png", "icono-512.png",
@@ -24,7 +24,7 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.startsWith("/api")) return;
   // Red primero (para recibir cambios), caché si no hay red.
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: "no-cache" })
       .then((r) => {
         const copia = r.clone();
         caches.open(VERSION).then((c) => c.put(e.request, copia));

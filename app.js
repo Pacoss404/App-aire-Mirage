@@ -309,6 +309,8 @@ iniciarServicio({ guardar: guardado, aviso: avisar, obtenerEstado: () => estado 
 setInterval(() => document.visibilityState === "visible" && refrescarConsumo(), 5 * 60 * 1000);
 
 // ---------- Arranque ----------
+const VERSION_APP = "7";
+$("version").textContent = `Brisa versión ${VERSION_APP}`;
 const tema = new URLSearchParams(location.search).get("tema");
 if (tema === "claro" || tema === "oscuro") document.documentElement.dataset.theme = tema === "claro" ? "light" : "dark";
 
@@ -329,5 +331,16 @@ if (tema === "claro" || tema === "oscuro") document.documentElement.dataset.them
 })();
 
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").catch(() => { /* la app funciona sin SW */ });
+  // Al abrir, busca versión nueva; si hay, la activa y recarga una sola vez.
+  const habia = !!navigator.serviceWorker.controller;
+  let recargado = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (habia && !recargado) { recargado = true; location.reload(); }
+  });
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+    .then((r) => {
+      r.update();
+      document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && r.update());
+    })
+    .catch(() => { /* la app funciona sin SW */ });
 }
