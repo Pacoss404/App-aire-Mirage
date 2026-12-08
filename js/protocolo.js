@@ -160,3 +160,20 @@ export function leerEstado(t) {
     crudo: { timerOn: p[4], timerOff: p[5], restoOn: (p[6] >> 4) & 0xF, restoOff: p[6] & 0xF },
   };
 }
+
+// ---------- Energía (consulta de grupo 4) ----------
+export function consultaEnergia() {
+  return trama(CONSULTA, [0x41, 0x21, 0x01, 0x40 | 4, ...new Array(16).fill(0)]);
+}
+
+/**
+ * Contador del compresor de la corrida actual (bytes 12-13 de la respuesta 0xC1/0x44).
+ * Verificado en el Magnum 22: sube ~1 por minuto con el compresor a tope, se detiene con el
+ * compresor en reposo y se reinicia al cambiar de modo o apagar. Unidad supuesta: 0.01 kWh.
+ */
+export function leerEnergia(t) {
+  if (t[0] !== 0xAA || checksum(Array.from(t.slice(1, -1))) !== t[t.length - 1]) throw new Error("Trama inválida");
+  const p = t.slice(10, -2);
+  if (p[0] !== 0xC1 || p[3] !== 0x44) throw new Error("No es respuesta de energía");
+  return { contador: (p[12] << 8) | p[13], potenciaW: ((p[16] << 16) | (p[17] << 8) | p[18]) / 10 };
+}

@@ -1,6 +1,7 @@
 // Brisa: control del aire hablando directo con la nube de Midea (sin servidor propio).
 import { ErrorNube, NubeMidea } from "./js/midea.js";
 import { comandoControl, consultaEstado, leerEstado } from "./js/protocolo.js";
+import { iniciarServicio, mostrarServicio, olvidarServicio, refrescarConsumo } from "./js/servicio.js";
 
 // Personalizado para el Mirage Magnum 22 Inverter: funciones según lo que el propio aire
 // reporta (consulta de capacidades B5): grados enteros 16–30, ventilador 1–100 % + auto,
@@ -40,6 +41,7 @@ let sondeo = null;
 // ---------- Utilidades de interfaz ----------
 function mostrar(...vistas) {
   for (const v of VISTAS) $(v).hidden = !vistas.includes(v);
+  mostrarServicio(vistas.includes("vista-control"));
   $("menu").hidden = !nube || vistas.includes("vista-login");
 }
 
@@ -82,6 +84,7 @@ function salir() {
   detenerSondeo();
   guardado.quitar("cuenta");
   guardado.quitar("aparato");
+  olvidarServicio();
   nube = null;
   aparato = null;
   estado = null;
@@ -281,6 +284,9 @@ $("c-cambiar-aire").addEventListener("click", async () => {
 
 document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && cargarEstado());
 window.addEventListener("online", cargarEstado);
+
+iniciarServicio({ guardar: guardado, aviso: avisar, obtenerEstado: () => estado });
+setInterval(() => document.visibilityState === "visible" && refrescarConsumo(), 5 * 60 * 1000);
 
 // ---------- Arranque ----------
 const tema = new URLSearchParams(location.search).get("tema");

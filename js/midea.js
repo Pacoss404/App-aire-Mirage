@@ -101,6 +101,15 @@ export class NubeMidea {
     };
   }
 
+  /** Sesión serializable (para reusarla entre ejecuciones del Worker). */
+  exportarSesion() {
+    const s = this.sesion;
+    return s ? { id: s.id, clave: aHex(s.clave), iv: aHex(s.iv) } : null;
+  }
+  importarSesion(s) {
+    this.sesion = s?.id ? { id: s.id, clave: deHex(s.clave), iv: deHex(s.iv) } : null;
+  }
+
   // Serializa las llamadas (una sesión, un comando a la vez).
   enCola(fn) {
     const p = this.cola.then(fn, fn);

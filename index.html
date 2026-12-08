@@ -96,10 +96,70 @@
       </fieldset>
     </section>
 
+    <!-- Energía (requiere el servicio de Brisa en Cloudflare) -->
+    <section id="vista-energia" class="tarjeta" hidden aria-labelledby="t-energia">
+      <h2 id="t-energia">Consumo</h2>
+      <div class="tiles">
+        <div class="tile"><span class="rotulo">Hoy</span><span id="e-hoy" class="tile-valor">--</span><span id="e-hoy-costo" class="tile-sub"></span></div>
+        <div class="tile"><span class="rotulo">Este mes</span><span id="e-mes" class="tile-valor">--</span><span id="e-mes-costo" class="tile-sub"></span></div>
+      </div>
+      <figure class="grafica" aria-labelledby="g-titulo">
+        <figcaption id="g-titulo" class="rotulo">kWh por día · últimos 14 días</figcaption>
+        <div class="g-area">
+          <span id="g-max" class="g-max"></span>
+          <div id="g-barras" class="g-barras" role="list"></div>
+        </div>
+        <div class="g-eje"><span id="g-inicio"></span><span id="g-fin"></span></div>
+        <p id="g-detalle" class="g-detalle" aria-live="polite">Toca una barra para ver el día.</p>
+      </figure>
+      <details class="tabla-wrap"><summary>Ver tabla</summary><table class="tabla"><thead><tr><th>Día</th><th>kWh</th><th>Encendido</th></tr></thead><tbody id="e-tabla"></tbody></table></details>
+      <div class="fila precio">
+        <label>Precio por kWh (MXN) <input type="number" id="e-precio" min="0.1" max="20" step="0.01" placeholder="ej. 1.10"></label>
+        <button class="boton-texto" id="e-guardar-precio">Guardar</button>
+      </div>
+      <p class="explica chica">Estimado con el contador del compresor de tu aire, que se lee cada 5 minutos.</p>
+    </section>
+
+    <!-- Horarios (requiere el servicio de Brisa en Cloudflare) -->
+    <section id="vista-horarios" class="tarjeta" hidden aria-labelledby="t-horarios">
+      <div class="titulo-seccion">
+        <h2 id="t-horarios">Horarios</h2>
+        <button class="boton-texto" id="nuevo-horario">+ Nuevo</button>
+      </div>
+      <ul id="lista-horarios" class="lista-horarios"></ul>
+      <p id="sin-horarios" class="vacio" hidden>Sin horarios. Crea uno para encender o apagar solo.</p>
+      <form id="form-horario" class="form-horario" hidden>
+        <div class="fila">
+          <label>Hora <input type="time" id="h-hora" required value="22:00"></label>
+          <label class="crece">Nombre <input type="text" id="h-nombre" placeholder="Opcional" maxlength="40"></label>
+        </div>
+        <div class="dias" id="h-dias" role="group" aria-label="Días"></div>
+        <div class="fila">
+          <label>Acción
+            <select id="h-accion"><option value="encender">Encender</option><option value="apagar">Apagar</option></select>
+          </label>
+          <label id="h-temp-wrap">Temperatura <input type="number" id="h-temp" min="16" max="30" step="1" value="24"></label>
+          <label id="h-modo-wrap">Modo <select id="h-modo"></select></label>
+        </div>
+        <div class="fila acciones">
+          <button type="button" class="boton-texto" id="h-cancelar">Cancelar</button>
+          <button type="submit" class="boton">Guardar</button>
+        </div>
+      </form>
+    </section>
+
     <!-- Cuenta -->
     <section id="vista-cuenta" class="tarjeta" hidden aria-labelledby="t-cuenta">
       <h2 id="t-cuenta">Cuenta</h2>
       <p class="explica">Conectado como <strong id="c-correo"></strong>.</p>
+      <h3 class="subtitulo">Horarios y consumo</h3>
+      <p class="explica">Se conecta a tu servicio de Brisa en Cloudflare, que funciona aunque la app esté cerrada.</p>
+      <form id="form-servicio" class="form-login">
+        <label>Dirección <input type="url" id="s-url" placeholder="https://brisa.TU-USUARIO.workers.dev" required></label>
+        <label>Clave de Brisa <input type="password" id="s-clave" autocomplete="off" required></label>
+        <button type="submit" class="boton">Conectar</button>
+      </form>
+      <p id="s-estado" class="explica chica" role="status"></p>
       <div class="fila acciones">
         <button class="boton-texto" id="c-cambiar-aire" hidden>Cambiar de aire</button>
         <button class="boton-peligro" id="c-salir">Cerrar sesión</button>

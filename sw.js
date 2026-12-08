@@ -1,10 +1,10 @@
 // Service worker: guarda la interfaz para que abra rápido y sin red.
 // La API nunca se guarda: el estado del aire siempre viene en vivo.
-const VERSION = "brisa-v4";
+const VERSION = "brisa-v5";
 const ARCHIVOS = [
   "./", "index.html", "app.css", "app.js", "manifest.webmanifest",
   "icono.svg", "icono-192.png", "icono-512.png",
-  "js/midea.js", "js/protocolo.js", "js/cripto.js", "js/md5.js",
+  "js/midea.js", "js/protocolo.js", "js/cripto.js", "js/md5.js", "js/servicio.js",
 ];
 
 self.addEventListener("install", (e) => {

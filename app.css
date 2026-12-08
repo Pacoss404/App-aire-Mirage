@@ -217,3 +217,36 @@ button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 }
 .chip:disabled { opacity: 0.4; cursor: default; }
 .funciones { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Consumo */
+:root { --barra: #1f7ae0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --barra: #4a94e8; } }
+:root[data-theme="dark"] { --barra: #4a94e8; }
+.subtitulo { margin: 16px 0 4px; font-size: 0.95rem; }
+.explica.chica { font-size: 0.8rem; margin: 8px 0 0; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 14px; }
+.tile { display: grid; gap: 2px; padding: 12px; border-radius: 14px; background: var(--fondo); border: 1px solid var(--borde); }
+.tile-valor { font-size: 1.5rem; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.tile-sub { font-size: 0.85rem; color: var(--tenue); font-variant-numeric: tabular-nums; min-height: 1.2em; }
+.grafica { margin: 0; display: grid; gap: 6px; }
+.g-area { position: relative; height: 120px; border-bottom: 1px solid var(--borde); }
+.g-max { position: absolute; top: -2px; right: 0; font-size: 0.7rem; color: var(--tenue); font-variant-numeric: tabular-nums; }
+.g-barras { position: absolute; inset: 14px 0 0; display: flex; align-items: flex-end; gap: 2px; }
+.g-barra {
+  flex: 1; display: flex; align-items: flex-end; justify-content: center; height: 100%;
+  border: 0; padding: 0; background: none; cursor: pointer; min-width: 0;
+}
+.g-barra span {
+  width: 100%; max-width: 24px; background: var(--barra); border-radius: 4px 4px 0 0; min-height: 2px;
+}
+.g-barra.vacia span { background: var(--borde); }
+.g-barra[aria-pressed="true"] span { outline: 2px solid var(--texto); outline-offset: 1px; }
+.g-eje { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--tenue); }
+.g-detalle { margin: 0; font-size: 0.85rem; color: var(--tenue); min-height: 1.3em; font-variant-numeric: tabular-nums; }
+.tabla-wrap { margin-top: 8px; font-size: 0.85rem; }
+.tabla-wrap summary { cursor: pointer; color: var(--acento); font-weight: 600; }
+.tabla { width: 100%; border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.tabla th, .tabla td { text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--borde); }
+.tabla th:first-child, .tabla td:first-child { text-align: left; }
+.precio { align-items: flex-end; margin-top: 14px; }
+.precio label { flex: 1; }
