@@ -1,0 +1,219 @@
+:root {
+  --fondo: #f4f6f8;
+  --tarjeta: #ffffff;
+  --texto: #14202b;
+  --tenue: #5d6b78;
+  --borde: #dfe4e9;
+  --acento: #1f7ae0;
+  --frio: #1f7ae0;
+  --calor: #e0662b;
+  --seco: #b48a14;
+  --vent: #2a9d78;
+  --auto: #7a5bd6;
+  --peligro: #c23b3b;
+  --sombra: 0 1px 2px rgb(20 32 43 / 6%), 0 4px 16px rgb(20 32 43 / 6%);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fondo: #0f1720;
+    --tarjeta: #18222d;
+    --texto: #e7edf3;
+    --tenue: #93a1ae;
+    --borde: #2a3744;
+    --acento: #5aa2f0;
+    --frio: #5aa2f0;
+    --calor: #f08a55;
+    --seco: #d8b23f;
+    --vent: #4cc39b;
+    --auto: #a48bf0;
+    --peligro: #ec6a6a;
+    --sombra: none;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fondo: #0f1720; --tarjeta: #18222d; --texto: #e7edf3; --tenue: #93a1ae; --borde: #2a3744;
+  --acento: #5aa2f0; --frio: #5aa2f0; --calor: #f08a55; --seco: #d8b23f; --vent: #4cc39b;
+  --auto: #a48bf0; --peligro: #ec6a6a; --sombra: none; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 16px;
+}
+
+.cabecera { display: flex; justify-content: space-between; align-items: center; }
+.cabecera h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+.conexion { margin: 0; font-size: 0.85rem; color: var(--tenue); }
+.conexion.error { color: var(--peligro); }
+.etiqueta {
+  font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 99px;
+  background: color-mix(in srgb, var(--auto) 15%, transparent); color: var(--auto);
+}
+
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--sombra);
+}
+.principal { display: grid; gap: 18px; }
+
+.lecturas { display: flex; justify-content: space-between; }
+.lecturas > div { display: grid; }
+.lecturas > div:last-child { text-align: right; }
+.rotulo { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tenue); }
+.lectura { font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lectura.chica { font-size: 1.15rem; color: var(--tenue); }
+
+.dial { --color: var(--tenue); position: relative; width: min(240px, 70vw); aspect-ratio: 1; margin: 0 auto; }
+.dial[data-modo="frio"] { --color: var(--frio); }
+.dial[data-modo="calor"] { --color: var(--calor); }
+.dial[data-modo="seco"] { --color: var(--seco); }
+.dial[data-modo="ventilador"] { --color: var(--vent); }
+.dial[data-modo="auto"] { --color: var(--auto); }
+.dial[data-encendido="false"] { --color: var(--borde); }
+.dial svg { width: 100%; height: 100%; transform: rotate(135deg); }
+.dial circle { fill: none; stroke-width: 12; stroke-linecap: round; }
+.pista { stroke: var(--borde); stroke-dasharray: 405 540; }
+.avance { stroke: var(--color); stroke-dasharray: 0 540; transition: stroke-dasharray 0.35s ease, stroke 0.35s; }
+.dial-centro { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.objetivo { font-size: 3.4rem; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.dial[data-encendido="false"] .objetivo { color: var(--tenue); }
+.resumen { font-size: 0.9rem; color: var(--tenue); }
+
+.controles-temp { display: flex; justify-content: center; align-items: center; gap: clamp(8px, 4vw, 20px); }
+.redondo {
+  width: 56px; height: 56px; border-radius: 50%; font-size: 1.6rem; line-height: 1;
+  border: 1px solid var(--borde); background: var(--fondo);
+}
+.redondo:disabled { opacity: 0.4; cursor: default; }
+.encender {
+  display: inline-flex; align-items: center; gap: 8px; height: 56px; padding: 0 clamp(14px, 5vw, 22px);
+  border-radius: 99px; border: 1px solid var(--borde); background: var(--fondo); font-weight: 600;
+}
+.encender svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.encender[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+
+.grupo { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.grupo legend { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tenue); padding: 0 0 8px; }
+.segmentos { display: grid; grid-template-columns: repeat(var(--columnas, 3), 1fr); gap: 6px; }
+#modos { --columnas: 5; }
+.segmentos button {
+  min-width: 0; padding: 9px 2px; border-radius: 12px; white-space: nowrap;
+  border: 1px solid var(--borde); background: transparent; font-size: 0.85rem;
+}
+.segmentos button[aria-checked="true"] {
+  background: color-mix(in srgb, var(--acento) 14%, transparent);
+  border-color: var(--acento); color: var(--acento); font-weight: 600;
+}
+
+.titulo-seccion { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.titulo-seccion h2 { margin: 0; font-size: 1.1rem; }
+.boton-texto { border: 0; background: none; color: var(--acento); font-weight: 600; padding: 8px; }
+.boton {
+  border: 0; border-radius: 12px; padding: 10px 18px; font-weight: 600;
+  background: var(--acento); color: #fff;
+}
+.vacio { color: var(--tenue); font-size: 0.9rem; margin: 4px 0; }
+
+.lista-horarios { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.lista-horarios li {
+  display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--borde);
+}
+.lista-horarios li:first-child { border-top: 0; }
+.h-hora { font-size: 1.3rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.h-info { flex: 1; display: grid; font-size: 0.85rem; color: var(--tenue); min-width: 0; }
+.h-info strong { color: var(--texto); font-weight: 500; }
+.lista-horarios li[data-activo="false"] .h-hora,
+.lista-horarios li[data-activo="false"] .h-info { opacity: 0.5; }
+.borrar { border: 0; background: none; color: var(--tenue); font-size: 1.2rem; padding: 6px 8px; }
+.interruptor { position: relative; width: 44px; height: 26px; flex: none; }
+.interruptor input { opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; position: relative; z-index: 1; }
+.interruptor span {
+  position: absolute; inset: 0; border-radius: 99px; background: var(--borde); transition: background 0.2s;
+}
+.interruptor span::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; transition: transform 0.2s; box-shadow: 0 1px 2px rgb(0 0 0 / 20%);
+}
+.interruptor input:checked + span { background: var(--acento); }
+.interruptor input:checked + span::after { transform: translateX(18px); }
+.interruptor input:focus-visible + span { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+.form-horario { display: grid; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--borde); }
+.fila { display: flex; flex-wrap: wrap; gap: 10px; }
+.fila label { display: grid; gap: 4px; font-size: 0.8rem; color: var(--tenue); }
+.fila .crece { flex: 1; min-width: 120px; }
+.fila input, .fila select {
+  padding: 8px 10px; border-radius: 10px; border: 1px solid var(--borde); background: var(--fondo); min-width: 0;
+}
+.acciones { justify-content: flex-end; }
+.dias { display: flex; gap: 6px; }
+.dias button {
+  flex: 1; aspect-ratio: 1; max-width: 44px; border-radius: 50%; border: 1px solid var(--borde);
+  background: transparent; font-size: 0.85rem; font-weight: 600;
+}
+.dias button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+
+.aviso {
+  position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  background: var(--texto); color: var(--fondo); padding: 10px 16px; border-radius: 12px;
+  font-size: 0.9rem; max-width: calc(100% - 32px); margin: 0;
+}
+
+button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Inicio de sesión, cuenta y lista de aires */
+.tarjeta h2 { margin: 0 0 6px; font-size: 1.1rem; }
+.nombre-aire { margin: 0; font-size: 1rem; color: var(--tenue); font-weight: 600; }
+.explica { margin: 0 0 14px; color: var(--tenue); font-size: 0.9rem; }
+.form-login { display: grid; gap: 12px; }
+.form-login label { display: grid; gap: 4px; font-size: 0.85rem; color: var(--tenue); }
+.form-login input {
+  padding: 11px 12px; border-radius: 12px; border: 1px solid var(--borde); background: var(--fondo); font-size: 1rem;
+}
+.form-login .boton { padding: 12px; font-size: 1rem; }
+.boton:disabled { opacity: 0.6; cursor: default; }
+.error { color: var(--peligro); font-size: 0.9rem; margin: 12px 0 0; }
+.lista-aparatos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.boton-lista {
+  width: 100%; text-align: left; padding: 14px; border-radius: 12px; border: 1px solid var(--borde);
+  background: var(--fondo); font-weight: 600;
+}
+.boton-peligro { border: 1px solid var(--peligro); color: var(--peligro); background: none; border-radius: 12px; padding: 9px 16px; font-weight: 600; }
+
+/* Ventilador (1–100 %) y funciones */
+.valor-vent { margin-left: 6px; color: var(--texto); font-weight: 600; text-transform: none; letter-spacing: 0; }
+.fila-vent { display: flex; align-items: center; gap: 12px; }
+.fila-vent input[type="range"] { flex: 1; min-width: 0; accent-color: var(--acento); height: 28px; }
+.fila-vent input.inactivo { opacity: 0.45; }
+.chip {
+  padding: 9px 14px; border-radius: 99px; border: 1px solid var(--borde); background: transparent;
+  font-size: 0.9rem; white-space: nowrap;
+}
+.chip[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--acento) 14%, transparent); border-color: var(--acento);
+  color: var(--acento); font-weight: 600;
+}
+.chip:disabled { opacity: 0.4; cursor: default; }
+.funciones { display: flex; flex-wrap: wrap; gap: 8px; }

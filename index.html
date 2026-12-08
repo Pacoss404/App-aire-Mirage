@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Brisa</title>
+  <meta name="description" content="Control del aire de la casa">
+  <meta name="theme-color" content="#0f1720" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icono-192.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <div>
+        <h1>Brisa</h1>
+        <p id="conexion" class="conexion">Cargando…</p>
+      </div>
+      <button id="menu" class="boton-texto" hidden>Cuenta</button>
+    </header>
+
+    <!-- Inicio de sesión -->
+    <section id="vista-login" class="tarjeta" hidden aria-labelledby="t-login">
+      <h2 id="t-login">Entrar</h2>
+      <p class="explica">Usa la misma cuenta que en la app de tu aire (Mirage Xmart / Midea Air).
+        Tus datos se guardan solo en este dispositivo.</p>
+      <form id="form-login" class="form-login">
+        <label>Correo <input type="email" id="l-correo" autocomplete="username" required></label>
+        <label>Contraseña <input type="password" id="l-contrasena" autocomplete="current-password" required></label>
+        <button type="submit" class="boton" id="l-entrar">Entrar</button>
+      </form>
+      <p id="l-error" class="error" role="alert" hidden></p>
+    </section>
+
+    <!-- Elegir aire (si hay varios) -->
+    <section id="vista-aparatos" class="tarjeta" hidden aria-labelledby="t-aparatos">
+      <h2 id="t-aparatos">¿Qué aire?</h2>
+      <ul id="lista-aparatos" class="lista-aparatos"></ul>
+    </section>
+
+    <!-- Control -->
+    <section id="vista-control" class="tarjeta principal" hidden aria-labelledby="t-control">
+      <h2 id="t-control" class="nombre-aire">Aire</h2>
+
+      <div class="lecturas">
+        <div>
+          <span class="rotulo">Cuarto</span>
+          <span id="cuarto" class="lectura">--°</span>
+        </div>
+        <div>
+          <span class="rotulo">Afuera</span>
+          <span id="exterior" class="lectura chica">--°</span>
+        </div>
+      </div>
+
+      <div class="dial" id="dial" data-encendido="false">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="pista" cx="100" cy="100" r="86" />
+          <circle class="avance" id="avance" cx="100" cy="100" r="86" />
+        </svg>
+        <div class="dial-centro">
+          <span class="rotulo">Objetivo</span>
+          <output id="objetivo" class="objetivo" aria-live="polite">--°</output>
+          <span id="resumen" class="resumen">Apagado</span>
+        </div>
+      </div>
+
+      <div class="controles-temp">
+        <button class="redondo" id="bajar" aria-label="Bajar un grado">−</button>
+        <button class="encender" id="encender" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.3 6.3a8 8 0 1 0 11.4 0" /></svg>
+          <span id="encender-texto">Encender</span>
+        </button>
+        <button class="redondo" id="subir" aria-label="Subir un grado">+</button>
+      </div>
+
+      <fieldset class="grupo">
+        <legend>Modo</legend>
+        <div class="segmentos" id="modos" role="radiogroup"></div>
+      </fieldset>
+
+      <fieldset class="grupo">
+        <legend>Ventilador <span id="vent-valor" class="valor-vent">Auto</span></legend>
+        <div class="fila-vent">
+          <button type="button" class="chip" id="vent-auto" aria-pressed="false">Auto</button>
+          <input type="range" id="vent-rango" min="1" max="100" step="1" value="50" aria-label="Velocidad del ventilador">
+        </div>
+      </fieldset>
+
+      <fieldset class="grupo">
+        <legend>Funciones</legend>
+        <div class="funciones" id="funciones"></div>
+      </fieldset>
+    </section>
+
+    <!-- Cuenta -->
+    <section id="vista-cuenta" class="tarjeta" hidden aria-labelledby="t-cuenta">
+      <h2 id="t-cuenta">Cuenta</h2>
+      <p class="explica">Conectado como <strong id="c-correo"></strong>.</p>
+      <div class="fila acciones">
+        <button class="boton-texto" id="c-cambiar-aire" hidden>Cambiar de aire</button>
+        <button class="boton-peligro" id="c-salir">Cerrar sesión</button>
+      </div>
+    </section>
+
+    <p id="aviso" class="aviso" role="status" hidden></p>
+  </main>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
