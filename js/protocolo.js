@@ -177,3 +177,37 @@ export function leerEnergia(t) {
   if (p[0] !== 0xC1 || p[3] !== 0x44) throw new Error("No es respuesta de energía");
   return { contador: (p[12] << 8) | p[13], potenciaW: ((p[16] << 16) | (p[17] << 8) | p[18]) / 10 };
 }
+
+// ---------- Compresor (consulta de grupo 1: unidad exterior) ----------
+export function consultaCompresor() {
+  return trama(CONSULTA, [0x41, 0x21, 0x01, 0x40 | 1, ...new Array(16).fill(0)]);
+}
+
+/**
+ * Datos de la unidad exterior. Verificado en el Magnum 22 (2026-12-08): ~66 Hz, 3 A y 249 V
+ * calentando; 0 Hz en reposo. La corriente viene en amperes enteros (resolución gruesa).
+ */
+export function leerCompresor(t) {
+  if (t[0] !== 0xAA || checksum(Array.from(t.slice(1, -1))) !== t[t.length - 1]) throw new Error("Trama inválida");
+  const p = t.slice(10, -2);
+  if (p[0] !== 0xC1 || p[3] !== 0x41) throw new Error("No es respuesta del compresor");
+  const frecuencia = p[4];
+  const serpentinInterior = (p[11] - 30) / 2;
+  const cuarto = (p[10] - 30) / 2;
+  let accion = "reposo";
+  if (frecuencia > 0) accion = serpentinInterior > cuarto + 3 ? "calentando" : serpentinInterior < cuarto - 3 ? "enfriando" : "trabajando";
+  return {
+    frecuencia,
+    frecuenciaObjetivo: p[5],
+    corriente: p[7],
+    voltaje: p[8],
+    cuarto,
+    serpentinInterior,
+    serpentinExterior: (p[12] - 50) / 2,
+    exterior: (p[13] - 50) / 2,
+    descarga: p[14],
+    accion,
+    // Potencia aproximada solo con el compresor en marcha (factor de potencia supuesto 0.9).
+    potenciaW: frecuencia > 0 ? Math.round(p[7] * p[8] * 0.9) : null,
+  };
+}

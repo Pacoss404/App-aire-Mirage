@@ -250,3 +250,25 @@ button:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 .tabla th:first-child, .tabla td:first-child { text-align: left; }
 .precio { align-items: flex-end; margin-top: 14px; }
 .precio label { flex: 1; }
+
+/* Compresor */
+.compresor { border: 1px solid var(--borde); border-radius: 14px; background: var(--fondo); }
+.compresor summary {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; list-style: none;
+}
+.compresor summary::-webkit-details-marker { display: none; }
+.compresor summary::after { content: "›"; color: var(--tenue); font-size: 1.2rem; transition: transform 0.2s; }
+.compresor[open] summary::after { transform: rotate(90deg); }
+.cp-punto { width: 10px; height: 10px; border-radius: 50%; background: var(--tenue); flex: none; }
+.cp-punto[data-accion="calentando"] { background: var(--calor); }
+.cp-punto[data-accion="enfriando"] { background: var(--frio); }
+.cp-punto[data-accion="trabajando"] { background: var(--vent); }
+.cp-punto:not([data-accion="reposo"]) { animation: latido 1.6s ease-in-out infinite; }
+@keyframes latido { 50% { opacity: 0.35; } }
+.cp-texto { display: grid; flex: 1; line-height: 1.25; }
+.cp-texto strong { font-weight: 600; font-size: 0.95rem; }
+.cp-potencia { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--tenue); }
+.cp-datos { margin: 0; padding: 0 12px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; font-size: 0.85rem; }
+.cp-datos div { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--borde); padding-top: 6px; }
+.cp-datos dt { color: var(--tenue); }
+.cp-datos dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 500; }

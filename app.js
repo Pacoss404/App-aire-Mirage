@@ -1,6 +1,6 @@
 // Brisa: control del aire hablando directo con la nube de Midea (sin servidor propio).
 import { ErrorNube, NubeMidea } from "./js/midea.js";
-import { comandoControl, consultaEstado, leerEstado } from "./js/protocolo.js";
+import { comandoControl, consultaCompresor, consultaEstado, leerCompresor, leerEstado } from "./js/protocolo.js";
 import { iniciarServicio, mostrarServicio, olvidarServicio, refrescarConsumo } from "./js/servicio.js";
 
 // Personalizado para el Mirage Magnum 22 Inverter: funciones según lo que el propio aire
@@ -127,7 +127,27 @@ async function cargarEstado() {
     conexion(true, "Conectado");
   } catch (e) {
     conexion(false, mensajeError(e));
+    return;
   }
+  cargarCompresor();
+}
+
+const ACCION_COMPRESOR = { reposo: "En reposo", calentando: "Calentando", enfriando: "Enfriando", trabajando: "Trabajando" };
+async function cargarCompresor() {
+  let c;
+  try { c = leerCompresor(await nube.enviar(aparato.id, consultaCompresor())); } catch { return; }
+  $("compresor").hidden = false;
+  $("cp-punto").dataset.accion = c.accion;
+  $("cp-estado").textContent = c.frecuencia > 0 ? `${ACCION_COMPRESOR[c.accion]} · ${c.frecuencia} Hz`
+    : c.frecuenciaObjetivo > 0 ? "Por arrancar" : "En reposo";
+  $("cp-potencia").textContent = c.potenciaW ? `≈ ${c.potenciaW} W` : "";
+  $("cp-frec").textContent = `${c.frecuencia} Hz`;
+  $("cp-obj").textContent = `${c.frecuenciaObjetivo} Hz`;
+  $("cp-corr").textContent = `${c.corriente} A`;
+  $("cp-volt").textContent = `${c.voltaje} V`;
+  $("cp-si").textContent = grados(c.serpentinInterior);
+  $("cp-se").textContent = grados(c.serpentinExterior);
+  $("cp-desc").textContent = `${c.descarga}°`;
 }
 
 async function cambiar(cambios) {

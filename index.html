@@ -77,6 +77,23 @@
         <button class="redondo" id="subir" aria-label="Subir un grado">+</button>
       </div>
 
+      <details class="compresor" id="compresor" hidden>
+        <summary>
+          <span class="cp-punto" id="cp-punto" data-accion="reposo" aria-hidden="true"></span>
+          <span class="cp-texto"><span class="rotulo">Compresor</span><strong id="cp-estado">--</strong></span>
+          <span id="cp-potencia" class="cp-potencia"></span>
+        </summary>
+        <dl class="cp-datos">
+          <div><dt>Frecuencia</dt><dd id="cp-frec">--</dd></div>
+          <div><dt>Objetivo</dt><dd id="cp-obj">--</dd></div>
+          <div><dt>Corriente</dt><dd id="cp-corr">--</dd></div>
+          <div><dt>Voltaje</dt><dd id="cp-volt">--</dd></div>
+          <div><dt>Serpentín interior</dt><dd id="cp-si">--</dd></div>
+          <div><dt>Serpentín exterior</dt><dd id="cp-se">--</dd></div>
+          <div><dt>Descarga</dt><dd id="cp-desc">--</dd></div>
+        </dl>
+      </details>
+
       <fieldset class="grupo">
         <legend>Modo</legend>
         <div class="segmentos" id="modos" role="radiogroup"></div>
